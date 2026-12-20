@@ -60,7 +60,7 @@ export function plan(tasks, people, now = Date.now()) {
 
 async function main() {
   const sa = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!sa) throw new Error('Missing secret FIREBASE_SERVICE_ACCOUNT');
+  if (!sa) { console.log('Secret FIREBASE_SERVICE_ACCOUNT is not set yet: skipping (see README, step 5).'); return; }
   initializeApp({ credential: cert(JSON.parse(sa)) });
   const db = getFirestore();
 
