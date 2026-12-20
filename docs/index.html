@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>המשימות שלנו</title>
+<meta name="theme-color" content="#23194a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="משימות">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120e24);--ink:light-dark(#1d1838,#f1eefc);--soft:light-dark(#6b6590,#a9a3c9);
+--band:#23194a;--card:light-dark(#f4f2fb,#1d1838);--line:light-dark(#e3dff2,#2e2852);
+--acc:#ff6b4a;--a:#3a7bff;--b:#ff4f8b;--s:#f0a400;--late:#e5383b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 64px}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0;font-weight:800;flex:1}
+#me{background:#ffffff1f;color:#fff;border-radius:999px;font-weight:500}
+#me b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+#hello{width:100%;margin:6px 0 0;color:#d9d4f5;font-size:17px;min-height:1.5em}
+#nag{margin-top:-44px}
+.nudge{background:var(--acc);color:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px #ff6b4a40}
+.nudge p{margin:0;flex:1 1 260px;font-size:19px;font-weight:500;line-height:1.35}
+.nudge button{background:#fff;color:#c2351a;font-weight:700}
+.nudge button.ghost{background:#ffffff2e;color:#fff;font-weight:500}
+.calm,.panel{background:var(--card);border-radius:18px;padding:18px 20px;font-size:17px}
+.panel h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+.panel p{margin:0 0 12px}
+.panel form{background:none;padding:0;margin:0}
+form{margin:22px 0 8px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+#title{font-size:18px;min-height:52px}
+.go{background:var(--acc);color:#fff;font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns .go{flex:1}
+#push{margin-top:14px}
+#push .panel{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px}
+#push .panel span{flex:1 1 240px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px;align-items:center}
+nav button{border-radius:999px;background:transparent;border:1px solid var(--line);min-height:40px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav .sp{flex:1}
+#showDoneL{font-size:14px;color:var(--soft);display:flex;gap:6px;align-items:center}
+#showDoneL input{width:20px;min-height:20px}
+ul{list-style:none;margin:0 0 40px;padding:0}
+li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:start}
+li .ck{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2.5px solid var(--c);background:transparent;margin-top:2px}
+li.done .ck{background:var(--c)}
+li.done .ck::after{content:"";display:block;width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);margin:3px auto 0}
+li .t{font-size:18px;font-weight:500;overflow-wrap:anywhere}
+li.done .t{text-decoration:line-through;color:var(--soft)}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--soft);align-items:center}
+.tag{color:var(--c);font-weight:700}
+.late{color:var(--late);font-weight:700}.soon{color:var(--acc);font-weight:700}
+.act{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.act button{min-height:36px;padding:0 10px;font-size:14px;border-radius:8px}
+.act .poke{background:#ff6b4a1f;color:var(--acc);font-weight:700}
+.empty{color:var(--soft);padding:30px 0;text-align:center;font-size:17px;display:block}
+#toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;display:none;gap:10px;align-items:center;z-index:9;box-shadow:0 10px 30px #0005}
+#toast.on{display:flex}#toast span{flex:1}#toast button{background:transparent;color:var(--acc);font-weight:700}
+footer{border-top:1px solid var(--line);padding:18px 0 calc(90px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
+footer button{font-size:14px;min-height:40px}
+.err{color:var(--late)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.nudge{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>המשימות שלנו</h1>
+  <button id="me" type="button" hidden><b></b><span></span></button>
+  <p id="hello">טוען…</p>
+</div></header>
+
+<main class="wrap">
+  <section id="nag" aria-live="polite"></section>
+
+  <section id="login" hidden>
+    <div class="panel">
+      <h2>כניסה</h2>
+      <p>עם האימייל והסיסמה שהוגדרו לכם.</p>
+      <form id="loginForm">
+        <input id="email" type="email" placeholder="אימייל" autocomplete="username" required>
+        <input id="password" type="password" placeholder="סיסמה" autocomplete="current-password" required>
+        <button class="go" type="submit">כניסה</button>
+        <p id="loginErr" class="err" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <div id="push"></div>
+
+    <form id="add" autocomplete="off">
+      <input id="title" placeholder="מה צריך לעשות?" aria-label="משימה חדשה" required maxlength="200">
+      <div class="row">
+        <label>של מי<select id="owner"></select></label>
+        <label>מתי<input id="due" type="datetime-local"></label>
+        <label>תזכורת<select id="remind">
+          <option value="">בלי תזכורת</option><option value="0">בזמן</option><option value="15">רבע שעה לפני</option>
+          <option value="60" selected>שעה לפני</option><option value="180">3 שעות לפני</option>
+          <option value="1440">יום לפני</option><option value="10080">שבוע לפני</option></select></label>
+        <label>חוזר<select id="repeat">
+          <option value="">לא חוזר</option><option value="d">כל יום</option><option value="w">כל שבוע</option><option value="m">כל חודש</option></select></label>
+        <label>הצקות<select id="nagLevel">
+          <option value="off">בלי הצקות</option><option value="soft" selected>בעדינות (כל 4 שעות)</option><option value="pushy">בלי רחמים (כל שעה)</option></select></label>
+      </div>
+      <div class="btns"><button class="go" id="save" type="submit">הוספה</button><button type="button" id="cancel" hidden>ביטול</button></div>
+    </form>
+
+    <nav id="filters" aria-label="סינון"></nav>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>התראות נשלחות לטלפון גם כשהאפליקציה סגורה, באיחור של עד כ־10 דקות. אין הצקות בין 22:00 ל־08:00 (תזכורות שקבעתם כן מגיעות).</p>
+  <p><button type="button" id="logout" hidden>יציאה מהחשבון</button></p>
+</div></footer>
+
+<div id="toast" role="status"><span></span><button type="button">בטל</button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

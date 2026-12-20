@@ -1,0 +1,10 @@
+{
+  "name": "todo-notifier",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node send.js" },
+  "dependencies": {
+    "firebase-admin": "14.7.0",
+    "web-push": "4.0.0"
+  }
+}

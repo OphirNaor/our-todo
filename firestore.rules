@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only people whose email has a document in /allowed may use the app.
+    function signedIn() { return request.auth != null && request.auth.token.email != null; }
+    function member() {
+      return signedIn() && exists(/databases/$(database)/documents/allowed/$(request.auth.token.email.lower()));
+    }
+
+    match /allowed/{email} {
+      allow read: if signedIn() && (request.auth.token.email.lower() == email || member());
+      allow write: if false;            // managed in the Firebase console only
+    }
+
+    match /tasks/{id} {
+      allow read, write: if member();
+    }
+
+    // Push subscriptions: each device writes its own; only the notifier reads them.
+    match /subs/{id} {
+      allow create, update: if member() && request.resource.data.uid == request.auth.uid;
+      allow delete: if member() && resource.data.uid == request.auth.uid;
+    }
+
+    // The notifier's public key (written by the notifier).
+    match /public/{d} {
+      allow read: if member();
+    }
+
+    // Everything else (including the notifier's private key) is closed to the app.
+  }
+}
